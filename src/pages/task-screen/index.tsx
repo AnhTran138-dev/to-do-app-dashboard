@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import { contentScript } from "@/lib/content-script";
 import { BrushCleaning, Plus } from "lucide-react";
 import TaskForm from "./components/task-form";
-import TaskContent from "./components/task-content";
 import TaskBoard from "./components/task-board";
 import {
   AlertDialog,
@@ -49,7 +48,7 @@ const TaskScreen: React.FC = () => {
     sortOrder: "desc",
     search: "",
   });
-  
+
   const { data: tasks } = useTaskListQuery(filters);
   const queryClient = useQueryClient();
 
@@ -71,14 +70,16 @@ const TaskScreen: React.FC = () => {
   const handleClearAllTasks = React.useCallback(async (): Promise<void> => {
     try {
       await tasksService.delete.removeAll();
-      await queryClient.invalidateQueries({ queryKey: [queryKey.tasks.getAll] });
+      await queryClient.invalidateQueries({
+        queryKey: [queryKey.tasks.getAll],
+      });
       setShowClearDialog(false);
-      console.log('✅ All tasks cleared successfully');
+      console.log("✅ All tasks cleared successfully");
     } catch (error: unknown) {
       if (error instanceof Error) {
-        console.error('❌ Failed to clear tasks:', error.message);
+        console.error("❌ Failed to clear tasks:", error.message);
       } else {
-        console.error('❌ Failed to clear tasks: Unknown error');
+        console.error("❌ Failed to clear tasks: Unknown error");
       }
     }
   }, [queryClient]);
@@ -97,7 +98,7 @@ const TaskScreen: React.FC = () => {
               <div className="text-sm text-white font-bold mr-4 hidden sm:block">
                 {tasks?.length ?? 0} Tasks
               </div>
-              
+
               <AlertDialogTrigger asChild>
                 <Button className="ml-4">
                   <Plus className="h-4 w-4" />
@@ -109,8 +110,8 @@ const TaskScreen: React.FC = () => {
 
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     className="ml-4"
                     disabled={tasks?.length === 0}
                     onClick={() => setShowClearDialog(true)}
@@ -136,7 +137,10 @@ const TaskScreen: React.FC = () => {
             </div>
 
             <div className="hidden xl:block py-4">
-              <TaskFilterSelects filters={filters} onFiltersChange={setFilters} />
+              <TaskFilterSelects
+                filters={filters}
+                onFiltersChange={setFilters}
+              />
             </div>
           </div>
 
@@ -164,8 +168,8 @@ const TaskScreen: React.FC = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Xác nhận xóa tất cả tasks</AlertDialogTitle>
             <AlertDialogDescription>
-              Bạn có chắc chắn muốn xóa tất cả {tasks?.length ?? 0} tasks? 
-              Hành động này không thể hoàn tác. Dữ liệu sẽ không tự động tải lại.
+              Bạn có chắc chắn muốn xóa tất cả {tasks?.length ?? 0} tasks? Hành
+              động này không thể hoàn tác. Dữ liệu sẽ không tự động tải lại.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -8,7 +8,6 @@ import { DashboardTodayTasks } from "@/components/molecules/dashboard-today-task
 import { DashboardUrgentTasks } from "@/components/molecules/dashboard-urgent-tasks";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
 import type { Task } from "@/features/models/index.model";
 import type { TaskStatus } from "@/features/enums/index.enum";
 import { AlertCircle, BarChart3 } from "lucide-react";

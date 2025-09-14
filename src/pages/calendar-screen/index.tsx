@@ -7,28 +7,17 @@ import {
 import { CalendarNavigation } from "@/components/atoms/calendar-navigation";
 import { CalendarView } from "@/components/organisms/calendar-view";
 import { useCalendarTasks } from "@/features/hooks/use-calendar-tasks";
-import TaskForm from "@/pages/task-screen/components/task-form";
-import { Button } from "@/components/ui/button";
-import { contentScript } from "@/lib/content-script";
-import { Plus } from "lucide-react";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog";
-import type { Task } from "@/features/models/index.model";
+
 import type { TaskStatus } from "@/features/enums/index.enum";
 
 const CalendarScreen = () => {
   const [viewMode, setViewMode] = React.useState<CalendarViewMode>("month");
   const [selectedDate, setSelectedDate] = React.useState<Date>(new Date());
- 
 
   // Use calendar tasks hook
   const { tasks, isLoading, error, updateTaskStatus } = useCalendarTasks();
 
   // Handle task editing
-  
 
   // Handle task status change
   const handleTaskStatusChange = React.useCallback(
@@ -41,8 +30,6 @@ const CalendarScreen = () => {
     },
     [updateTaskStatus]
   );
-
-  
 
   // Content for header (navigation and controls only)
   const headerContent = (
